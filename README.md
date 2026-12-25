@@ -1,3 +1,5 @@
+<img width="2172" height="724" alt="Изображение ChatGPT 25 дек  2026 г , 23_21_48" src="https://github.com/user-attachments/assets/7621855e-ffb7-4328-9a96-f3bdfd368569" />
+
 # Добро пожаловать в AntiDPI Next
 
 AntiDPI Next — программа для запуска и настройки стратегий на базе zapret2 в Windows.
