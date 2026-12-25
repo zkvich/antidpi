@@ -1,0 +1,4 @@
+config/config.json
+config/*.log
+config/*.json
+service/AntidpiServiceHost.exe

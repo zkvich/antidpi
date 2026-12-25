@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AntiDPI Manager</title>
+  <style>
+    :root{color-scheme:dark;font:15px/1.5 "Open Sans","Segoe UI",Arial,sans-serif} body{max-width:900px;margin:0 auto;padding:34px 24px;background:#000;color:#e6e6e6}
+    h1{font-size:28px;font-weight:600;letter-spacing:-.3px;margin:0 0 8px} h2{font-size:18px;font-weight:600;margin:0 0 12px} nav{display:flex;gap:0;flex-wrap:wrap;margin:28px 0 0;border-bottom:1px solid #333}
+    nav button{width:auto;margin:0;padding:11px 18px;background:#000;color:#999;border:0;border-bottom:2px solid transparent} nav button:hover{color:#fff} nav button.active{color:#fff;border-bottom-color:#fff}
+    .page{display:none}.page.active{display:block}.card{background:#0b0b0b;border:1px solid #292929;padding:24px;margin:22px 0}
+    label{display:block;margin:16px 0 7px;color:#cfcfcf} select,textarea,button{width:100%;box-sizing:border-box;padding:11px;border-radius:0;border:1px solid #444;background:#050505;color:inherit;font:inherit} select:focus,textarea:focus{outline:1px solid #aaa;border-color:#aaa} textarea{min-height:430px;resize:vertical;font:13px/1.5 Consolas,"Courier New",monospace}
+    button{background:#e6e6e6;color:#000;border-color:#e6e6e6;cursor:pointer;margin-top:16px;font-weight:600} button:hover{background:#fff}.toolbar{display:flex;gap:12px;align-items:end}.toolbar>*{flex:1}.toolbar button{flex:0 0 180px}.muted{color:#8c8c8c}.status{color:#d5d5d5}code{color:#fff;font-family:Consolas,"Courier New",monospace}
+  </style>
+</head>
+<body>
+  <h1>AntiDPI Manager</h1><p class="muted">Фоновая служба работает. Обход запускается последней сохранённой конфигурацией.</p>
+  <nav><button class="tab active" data-page="overview">Обзор</button><button class="tab" data-page="strategy">Стратегия</button><button class="tab" data-page="lists">Lists</button><button class="tab" data-page="ipset">IPSet</button></nav>
+  <section id="overview" class="page active"><div class="card"><div>Состояние службы: <span class="status">работает</span></div><div>Состояние обхода: <span id="bypass">—</span></div><div class="muted" id="summary"></div></div></section>
+  <section id="strategy" class="page"><div class="card">
+    <label for="strategy-select">Стратегия</label><select id="strategy-select"></select>
+    <label><input id="enabled" type="checkbox"> Запустить обход с этой конфигурацией</label>
+    <label for="game">Game Filter</label>
+    <select id="game"><option value="disabled">Выключен</option><option value="tcp">Только TCP</option><option value="udp">Только UDP</option><option value="tcp+udp">TCP и UDP</option></select>
+    <p class="muted">Расширяет обработку трафика игровых и нестандартных портов. Выбирайте только нужный протокол: TCP, UDP или оба.</p>
+    <label for="ipset-select">IPSet</label><select id="ipset-select"><option value="none">Выключен</option><option value="loaded">Только из списка</option><option value="any">Все IP</option></select>
+    <label><input id="youtube" type="checkbox"> YouTube WS</label>
+    <p class="muted">Дополнительный профиль для загрузки видео YouTube через googlevideo.com. Нужен, если сайт открывается, но ролики зависают или медленно загружаются. Может снизить скорость — если проблем нет, оставьте выключенным.</p>
+    <button id="save-config">Сохранить конфигурацию</button><p id="config-message" class="muted"></p>
+  </div></section>
+  <section id="lists" class="page"><div class="card"><h2>Доменные списки</h2><p class="muted">Добавляйте домены по одному на строку. Пользовательские файлы не перезаписываются обновлением.</p>
+    <div class="toolbar"><div><label for="list-select">Файл</label><select id="list-select"></select></div><button id="save-list">Сохранить список</button></div><textarea id="list-editor" spellcheck="false"></textarea>
+    <p class="muted">Правила: один домен на строку; строки с # считаются комментариями. Указывайте домен без http:// и пути. Например, <code>google.com</code> обрабатывает сам домен и его поддомены. Запись вида <code>*.google.com</code> не требуется и может работать не так, как ожидается.</p><p id="list-message" class="muted"></p>
+  </div></section>
+  <section id="ipset" class="page"><div class="card"><h2>IPSet</h2><p class="muted">Добавляйте IPv4/IPv6-адреса или CIDR-подсети по одному на строку.</p>
+    <div class="toolbar"><div><label for="ipset-file-select">Файл</label><select id="ipset-file-select"></select></div><button id="save-ipset">Сохранить IPSet</button></div><textarea id="ipset-editor" spellcheck="false"></textarea>
+    <p class="muted">Правила: один IPv4, IPv6 или диапазон CIDR на строку. Например, <code>203.0.113.10</code> или <code>203.0.113.0/24</code>. Строки с # считаются комментариями. Не добавляйте сюда домены.</p><p id="ipset-message" class="muted"></p>
+  </div></section>
+  <script src="/app.js"></script>
+</body></html>
